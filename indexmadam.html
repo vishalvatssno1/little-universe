@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Madam — 17 Days</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    background:#07060b;
+    color:#eee8f0;
+    font-family:Georgia,"Times New Roman",serif;
+    overflow-x:hidden;
+}
+:root{
+    --bg:#07060b;
+    --purple:#aa8bb5;
+    --light:#cdb6d2;
+    --text:#eee8f0;
+    --muted:#827985;
+}
+
+/* ================= BACKGROUND ================= */
+
+#background{
+    position:fixed;
+    inset:0;
+    z-index:-100;
+    overflow:hidden;
+    background:radial-gradient(circle at 50% 45%,#1a121e 0%,#0d0a11 42%,#07060b 100%);
+}
+.aurora{
+    position:absolute;
+    width:650px;
+    height:650px;
+    border-radius:50%;
+    filter:blur(130px);
+    opacity:.11;
+}
+.a1{
+    top:-300px;
+    left:-300px;
+    background:#91649e;
+    animation:a1 18s infinite alternate ease-in-out;
+}
+.a2{
+    right:-300px;
+    bottom:-300px;
+    background:#925c78;
+    animation:a2 22s infinite alternate ease-in-out;
+}
+.a3{
+    left:40%;
+    top:30%;
+    width:400px;
+    height:400px;
+    background:#655f98;
+    opacity:.06;
+    animation:a3 16s infinite alternate ease-in-out;
+}
+@keyframes a1{
+    to{transform:translate(350px,230px) scale(1.3)}
+}
+@keyframes a2{
+    to{transform:translate(-300px,-200px) scale(1.3)}
+}
+@keyframes a3{
+    to{transform:translate(100px,-100px) scale(1.25)}
+}
+
+#stars,#particles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.15;
+    animation:twinkle var(--t) infinite ease-in-out;
+}
+@keyframes twinkle{
+    0%,100%{opacity:.04;transform:scale(.5)}
+    50%{opacity:.7;transform:scale(1.8)}
+}
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#aa8bb5;
+    opacity:.15;
+    animation:floatParticle var(--move) infinite linear;
+}
+@keyframes floatParticle{
+    0%{transform:translateY(110vh) translateX(0);opacity:0}
+    20%{opacity:.25}
+    80%{opacity:.12}
+    100%{transform:translateY(-20vh) translateX(var(--x));opacity:0}
+}
+.grain{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= CURSOR ================= */
+
+#cursorGlow{
+    position:fixed;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:-1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(178,143,188,.12),transparent 68%);
+}
+
+/* ================= INTRO ================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:#07060b;
+    transition:opacity 1.3s ease,visibility 1.3s ease;
+}
+#intro.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+.intro-small{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:8px;
+    text-transform:uppercase;
+    color:#807682;
+    opacity:0;
+    animation:introSmall 1s .3s forwards;
+}
+.intro-name{
+    margin-top:30px;
+    font-size:clamp(90px,17vw,190px);
+    line-height:.7;
+    font-style:italic;
+    font-weight:normal;
+    color:#e6dce8;
+    opacity:0;
+    animation:introName 1.7s .5s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes introSmall{
+    from{opacity:0;transform:translateY(20px);letter-spacing:15px}
+    to{opacity:1;transform:translateY(0);letter-spacing:8px}
+}
+@keyframes introName{
+    from{opacity:0;filter:blur(20px);transform:translateY(70px) scale(.75)}
+    to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+.intro-line{
+    height:1px;
+    width:0;
+    margin:45px auto 30px;
+    background:linear-gradient(90deg,transparent,#aa8bb5,transparent);
+    animation:introLine 1.2s 1.2s forwards;
+}
+@keyframes introLine{to{width:190px}}
+#enterButton{
+    padding:15px 32px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:50px;
+    background:rgba(255,255,255,.025);
+    color:#bdb2c0;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    cursor:pointer;
+    opacity:0;
+    animation:enterAppear 1s 1.8s forwards;
+    transition:.4s;
+}
+@keyframes enterAppear{to{opacity:1}}
+#enterButton:hover{
+    color:#fff;
+    border-color:rgba(178,143,188,.6);
+    background:rgba(178,143,188,.09);
+    transform:translateY(-4px);
+    box-shadow:0 0 45px rgba(178,143,188,.18);
+}
+
+/* ================= MAIN ================= */
+
+#main{
+    opacity:0;
+    transition:opacity 1.4s ease;
+}
+#main.show{opacity:1}
+
+.nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:75px;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 5vw;
+    background:linear-gradient(rgba(7,6,11,.94),transparent);
+    backdrop-filter:blur(8px);
+}
+.logo{
+    font-size:21px;
+    font-style:italic;
+}
+.nav-buttons{
+    display:flex;
+    gap:9px;
+}
+.nav-button{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.11);
+    background:rgba(255,255,255,.025);
+    color:#a99eac;
+    cursor:pointer;
+    transition:.4s;
+}
+.nav-button:hover{
+    color:#fff;
+    border-color:rgba(170,139,181,.55);
+    transform:translateY(-3px) rotate(8deg);
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px;
+    position:relative;
+}
+.hero-small{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:7px;
+    text-transform:uppercase;
+    color:#746b79;
+    opacity:0;
+    animation:heroIn 1s .4s forwards;
+}
+.hero-title{
+    margin-top:35px;
+    font-size:clamp(65px,13vw,165px);
+    line-height:.78;
+    letter-spacing:-8px;
+    font-weight:normal;
+    opacity:0;
+    animation:heroIn 1.4s .7s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-title span{
+    display:block;
+    color:#aa8bb5;
+    font-style:italic;
+    margin-left:clamp(20px,7vw,110px);
+}
+.hero-description{
+    max-width:570px;
+    margin-top:55px;
+    color:#89808e;
+    font-size:15px;
+    line-height:2;
+    opacity:0;
+    animation:heroIn 1.2s 1.1s forwards;
+}
+@keyframes heroIn{
+    from{opacity:0;transform:translateY(45px);filter:blur(9px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.scroll-down{
+    position:absolute;
+    bottom:35px;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:#5d5562;
+    animation:scrollFloat 2.5s infinite;
+}
+@keyframes scrollFloat{
+    50%{transform:translateY(9px);opacity:.3}
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    width:min(1100px,90%);
+    margin:auto;
+    padding:140px 0;
+}
+.section-label{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#6d6471;
+    margin-bottom:25px;
+}
+.section-title{
+    font-size:clamp(48px,7vw,82px);
+    line-height:.92;
+    letter-spacing:-5px;
+    font-weight:normal;
+}
+.section-title em{
+    color:#aa8bb5;
+    font-style:italic;
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline-wrapper{
+    margin-top:100px;
+    position:relative;
+    padding:70px 0;
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+.timeline-wrapper::-webkit-scrollbar{display:none}
+.timeline-line{
+    position:absolute;
+    left:0;
+    right:0;
+    top:50%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(170,139,181,.5),transparent);
+}
+.timeline{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-width:900px;
+}
+.day-point{
+    width:24px;
+    height:24px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:.4s;
+}
+.day-dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#0b0910;
+    border:1px solid rgba(255,255,255,.22);
+    position:relative;
+    z-index:2;
+    transition:.45s cubic-bezier(.16,1,.3,1);
+}
+.day-point::after{
+    content:"";
+    position:absolute;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:1px solid transparent;
+    transform:scale(.25);
+    transition:.45s;
+}
+.day-point:hover::after{
+    transform:scale(1);
+    border-color:rgba(170,139,181,.4);
+}
+.day-point:hover .day-dot{
+    transform:scale(1.65);
+    background:#aa8bb5;
+    border-color:#aa8bb5;
+    box-shadow:0 0 35px rgba(170,139,181,.55);
+}
+.day-point.active .day-dot{
+    background:#aa8bb5;
+    border-color:#aa8bb5;
+    box-shadow:0 0 28px rgba(170,139,181,.45);
+}
+.day-number{
+    position:absolute;
+    top:33px;
+    font-family:Arial,sans-serif;
+    font-size:7px;
+    letter-spacing:2px;
+    color:#6c6470;
+    white-space:nowrap;
+}
+.day-tooltip{
+    position:absolute;
+    bottom:38px;
+    left:50%;
+    transform:translateX(-50%) translateY(10px);
+    padding:8px 12px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    background:#0e0b12;
+    color:#c7bcc9;
+    font-family:Arial,sans-serif;
+    font-size:7px;
+    letter-spacing:2px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:20;
+}
+.day-point:hover .day-tooltip{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+.day-point.locked{
+    opacity:.18;
+    filter:blur(3px);
+    cursor:not-allowed;
+    transform:scale(.9);
+}
+.day-point.locked:hover .day-dot{
+    transform:scale(1.05);
+    background:#0b0910;
+    border-color:rgba(255,255,255,.12);
+    box-shadow:none;
+}
+
+/* ================= DISPLAY CARD ================= */
+
+.day-display{
+    margin-top:80px;
+    min-height:420px;
+    padding:60px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:35px;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.day-display::before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    right:-200px;
+    top:-200px;
+    background:#aa8bb5;
+    filter:blur(120px);
+    opacity:.1;
+}
+.day-display-number{
+    font-size:110px;
+    line-height:.7;
+    color:rgba(170,139,181,.3);
+}
+.day-display-title{
+    margin-top:35px;
+    font-size:clamp(40px,6vw,70px);
+    letter-spacing:-3px;
+}
+.day-display-text{
+    max-width:650px;
+    margin-top:25px;
+    color:#827a87;
+    font-size:14px;
+    line-height:1.9;
+}
+.day-display-status{
+    position:absolute;
+    top:40px;
+    right:45px;
+    font-family:Arial,sans-serif;
+    font-size:7px;
+    letter-spacing:3px;
+    color:#6d6570;
+    text-transform:uppercase;
+}
+.day-display.flash{
+    animation:cardFlash .8s ease;
+}
+@keyframes cardFlash{
+    0%{transform:scale(.98);border-color:rgba(170,139,181,.1)}
+    45%{transform:scale(1.015);border-color:rgba(170,139,181,.6)}
+    100%{transform:scale(1)}
+}
+
+/* ================= DAY SECTIONS ================= */
+
+.day-section{
+    min-height:100vh;
+    width:min(1100px,90%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:130px 0;
+}
+.day-section:nth-child(even){justify-content:flex-end}
+.day-content{
+    width:min(720px,100%);
+    position:relative;
+}
+.day-side-number{
+    position:absolute;
+    left:-60px;
+    top:-80px;
+    font-size:180px;
+    line-height:1;
+    color:rgba(170,139,181,.045);
+    pointer-events:none;
+}
+.day-date{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:#716977;
+    text-transform:uppercase;
+}
+.day-heading{
+    margin-top:25px;
+    font-size:clamp(55px,8vw,100px);
+    line-height:.85;
+    letter-spacing:-6px;
+    font-weight:normal;
+}
+.day-heading span{
+    color:#aa8bb5;
+    font-style:italic;
+}
+.day-message-box{
+    margin-top:50px;
+    padding-left:30px;
+    border-left:1px solid rgba(170,139,181,.4);
+}
+.day-message{
+    color:#8c8390;
+    font-size:15px;
+    line-height:2;
+    white-space:normal;
+}
+.day-arrow{
+    display:inline-flex;
+    margin-top:50px;
+    color:#716977;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:3px;
+}
+.day-decoration{
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    border:1px solid rgba(170,139,181,.09);
+    right:-180px;
+    top:50%;
+    transform:translateY(-50%);
+    animation:slowRotate 20s linear infinite;
+}
+.day-decoration::before{
+    content:"";
+    position:absolute;
+    inset:40px;
+    border-radius:50%;
+    border:1px solid rgba(170,139,181,.07);
+}
+.day-decoration::after{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#aa8bb5;
+    top:30px;
+    left:50%;
+    box-shadow:0 0 25px rgba(170,139,181,.5);
+}
+@keyframes slowRotate{
+    to{transform:translateY(-50%) rotate(360deg)}
+}
+.day-section.future-day{
+    opacity:.045;
+    filter:blur(14px);
+    pointer-events:none;
+    user-select:none;
+    transform:scale(.985);
+}
+
+/* ================= REVEAL ================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+}
+.reveal.visible{
+    animation:revealUp 1.1s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes revealUp{
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* ================= DAY OPENING ================= */
+
+#dayOpening{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#07060b;
+    pointer-events:none;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(1.08);
+    transition:opacity .65s,transform .9s cubic-bezier(.16,1,.3,1),visibility .65s;
+}
+#dayOpening.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1);
+}
+.opening-number{
+    font-size:clamp(100px,18vw,230px);
+    line-height:.7;
+    color:#aa8bb5;
+    font-style:italic;
+    opacity:0;
+    transform:translateY(60px) scale(.7);
+}
+#dayOpening.active .opening-number{
+    animation:openingNumber 1s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes openingNumber{
+    0%{opacity:0;transform:translateY(60px) scale(.7);filter:blur(15px)}
+    60%{opacity:1;transform:translateY(-5px) scale(1.05);filter:blur(0)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.opening-line{
+    width:0;
+    height:1px;
+    margin-top:40px;
+    background:linear-gradient(90deg,transparent,#aa8bb5,transparent);
+}
+#dayOpening.active .opening-line{
+    animation:openingLine 1s .15s forwards;
+}
+@keyframes openingLine{to{width:180px}}
+.opening-text{
+    margin-top:25px;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#918794;
+    opacity:0;
+}
+#dayOpening.active .opening-text{
+    animation:openingText .8s .35s forwards;
+}
+@keyframes openingText{
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* =========================================================
+   10:52 FINAL PORTAL
+========================================================= */
+
+#finalPortal{
+    position:fixed;
+    inset:0;
+    z-index:200000;
+    background:
+        radial-gradient(circle at 50% 45%,rgba(116,72,132,.35),transparent 30%),
+        radial-gradient(circle at 50% 50%,#201326 0%,#0c0911 48%,#050409 100%);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    overflow:hidden;
+    transition:opacity 1.2s ease,visibility 1.2s ease;
+}
+#finalPortal.show{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+.final-stars{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+.final-star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.2;
+    animation:finalTwinkle var(--speed) infinite ease-in-out;
+}
+@keyframes finalTwinkle{
+    0%,100%{opacity:.05;transform:scale(.5)}
+    50%{opacity:.9;transform:scale(2)}
+}
+
+.final-mist{
+    position:absolute;
+    width:70vw;
+    height:70vw;
+    max-width:900px;
+    max-height:900px;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(183,139,198,.15),transparent 65%);
+    filter:blur(35px);
+    animation:mistPulse 7s infinite ease-in-out;
+}
+@keyframes mistPulse{
+    50%{transform:translate(-50%,-50%) scale(1.15);opacity:.65}
+}
+
+.final-ring{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    border:1px solid rgba(195,158,207,.15);
+    border-radius:50%;
+    animation:ringFloat 8s infinite ease-in-out;
+}
+.final-ring.r1{width:260px;height:260px}
+.final-ring.r2{width:430px;height:430px;animation-delay:1s}
+.final-ring.r3{width:650px;height:650px;animation-delay:2s}
+@keyframes ringFloat{
+    50%{transform:translate(-50%,-50%) scale(1.06) rotate(4deg);opacity:.5}
+}
+
+.portal-content{
+    position:relative;
+    z-index:5;
+    min-height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+.portal-stage{
+    width:min(900px,100%);
+}
+.portal-overline{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:8px;
+    color:#8c7d92;
+    text-transform:uppercase;
+    opacity:0;
+}
+#finalPortal.show .portal-overline{
+    animation:portalFade 1.2s .3s forwards;
+}
+.portal-time{
+    margin-top:30px;
+    font-size:clamp(105px,20vw,230px);
+    line-height:.7;
+    letter-spacing:-12px;
+    font-style:italic;
+    font-weight:normal;
+    color:#e4d8e7;
+    text-shadow:
+        0 0 30px rgba(202,169,211,.15),
+        0 0 100px rgba(170,139,181,.18);
+    opacity:0;
+    transform:translateY(40px) scale(.8);
+}
+#finalPortal.show .portal-time{
+    animation:portalTime 1.7s .55s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes portalTime{
+    0%{opacity:0;transform:translateY(50px) scale(.75);filter:blur(20px)}
+    65%{opacity:1;transform:translateY(-4px) scale(1.03);filter:blur(0)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.portal-line{
+    width:0;
+    height:1px;
+    margin:45px auto 0;
+    background:linear-gradient(90deg,transparent,#c5a4cc,transparent);
+}
+#finalPortal.show .portal-line{
+    animation:portalLine 1.4s 1.15s forwards;
+}
+@keyframes portalLine{to{width:260px}}
+
+.portal-sub{
+    margin-top:28px;
+    color:#9b8ca0;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    opacity:0;
+}
+#finalPortal.show .portal-sub{
+    animation:portalFade 1s 1.4s forwards;
+}
+@keyframes portalFade{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.portal-button{
+    margin-top:50px;
+    padding:16px 34px;
+    border-radius:50px;
+    border:1px solid rgba(210,184,216,.25);
+    background:rgba(255,255,255,.025);
+    color:#cdbbd1;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    cursor:pointer;
+    opacity:0;
+    transition:.5s;
+}
+#finalPortal.show .portal-button{
+    animation:portalFade 1s 1.75s forwards;
+}
+.portal-button:hover{
+    color:#fff;
+    border-color:rgba(205,170,214,.75);
+    background:rgba(170,139,181,.1);
+    box-shadow:0 0 60px rgba(170,139,181,.2);
+    transform:translateY(-4px);
+}
+
+/* ================= LETTER ================= */
+
+#letterLayer{
+    position:fixed;
+    inset:0;
+    z-index:210000;
+    background:
+        radial-gradient(circle at 50% 40%,rgba(111,72,124,.22),transparent 35%),
+        #07060b;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    overflow-y:auto;
+    transition:opacity 1s ease,visibility 1s ease;
+}
+#letterLayer.show{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.letter-wrap{
+    min-height:100vh;
+    padding:70px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.letter-card{
+    width:min(760px,100%);
+    padding:65px clamp(30px,7vw,85px);
+    position:relative;
+    background:
+        linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    border:1px solid rgba(220,196,224,.16);
+    border-radius:5px;
+    box-shadow:
+        0 40px 120px rgba(0,0,0,.55),
+        0 0 80px rgba(151,103,164,.08);
+    transform:translateY(80px) rotateX(7deg);
+    opacity:0;
+}
+#letterLayer.show .letter-card{
+    animation:letterAppear 1.5s .3s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes letterAppear{
+    to{
+        opacity:1;
+        transform:translateY(0) rotateX(0);
+    }
+}
+.letter-card::before{
+    content:"";
+    position:absolute;
+    inset:13px;
+    border:1px solid rgba(200,174,207,.08);
+    pointer-events:none;
+}
+.letter-top{
+    text-align:center;
+}
+.letter-small{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:6px;
+    color:#87788d;
+    text-transform:uppercase;
+}
+.letter-title{
+    margin-top:30px;
+    font-size:clamp(45px,8vw,80px);
+    line-height:.85;
+    font-weight:normal;
+    letter-spacing:-4px;
+}
+.letter-title em{
+    color:#b795c0;
+}
+.letter-date{
+    margin-top:30px;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    color:#746878;
+}
+.letter-divider{
+    width:100px;
+    height:1px;
+    margin:45px auto;
+    background:linear-gradient(90deg,transparent,#b795c0,transparent);
+}
+.letter-body{
+    color:#a49aa7;
+    font-size:15px;
+    line-height:2.05;
+}
+.letter-body p{
+    margin-bottom:25px;
+}
+.letter-sign{
+    margin-top:45px;
+    color:#c5b2c9;
+    font-size:21px;
+    font-style:italic;
+}
+.letter-close{
+    display:block;
+    margin:45px auto 0;
+    padding:14px 28px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:50px;
+    background:transparent;
+    color:#aaa0ad;
+    cursor:pointer;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    transition:.4s;
+}
+.letter-close:hover{
+    color:#fff;
+    border-color:#aa8bb5;
+    transform:translateY(-3px);
+}
+
+/* ================= FINAL SECTION ================= */
+
+.final-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+.final-orbit{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:1px solid rgba(170,139,181,.22);
+    animation:orbitPulse 4s infinite;
+}
+.final-orbit:nth-child(2){
+    width:280px;
+    height:280px;
+    animation-delay:1s;
+}
+.final-orbit:nth-child(3){
+    width:390px;
+    height:390px;
+    animation-delay:2s;
+}
+@keyframes orbitPulse{
+    50%{transform:scale(1.08);opacity:.35}
+}
+.final-content{
+    position:relative;
+    z-index:5;
+}
+.final-label{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:6px;
+    color:#756c7b;
+}
+.final-title{
+    margin-top:30px;
+    font-size:clamp(65px,10vw,120px);
+    line-height:.78;
+    letter-spacing:-7px;
+    font-weight:normal;
+}
+.final-title span{
+    color:#aa8bb5;
+    font-style:italic;
+}
+.final-text{
+    max-width:500px;
+    margin:40px auto 0;
+    color:#827985;
+    line-height:2;
+    font-size:14px;
+}
+footer{
+    text-align:center;
+    padding:80px 20px;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:#504953;
+}
+
+/* ================= PREVIEW BUTTON ================= */
+
+#previewFinal{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    z-index:300000;
+    padding:11px 16px;
+    border:1px solid rgba(170,139,181,.3);
+    border-radius:30px;
+    background:rgba(7,6,11,.75);
+    backdrop-filter:blur(10px);
+    color:#9e91a2;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+#previewFinal:hover{
+    color:#fff;
+    border-color:#aa8bb5;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:750px){
+    .nav{padding:0 20px}
+    .hero-title{letter-spacing:-4px}
+    .section{padding:100px 0}
+    .timeline{min-width:900px}
+    .day-section{min-height:85vh}
+    .day-heading{letter-spacing:-4px}
+    .day-side-number{
+        left:0;
+        top:-30px;
+    }
+    .day-decoration{
+        width:250px;
+        height:250px;
+        right:-140px;
+        opacity:.45;
+    }
+    .day-display{padding:35px}
+    .day-display-status{
+        top:25px;
+        right:25px;
+    }
+    #cursorGlow{display:none}
+    .portal-time{letter-spacing:-7px}
+    .final-ring.r3{
+        width:430px;
+        height:430px;
+    }
+    .letter-wrap{
+        padding:30px 14px;
+    }
+    .letter-card{
+        padding:50px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div id="stars"></div>
+    <div id="particles"></div>
+    <div class="grain"></div>
+</div>
+
+<div id="cursorGlow"></div>
+
+<!-- INTRO -->
+
+<div id="intro">
+    <div>
+        <div class="intro-small">something made quietly for</div>
+        <div class="intro-name">Madam</div>
+        <div class="intro-line"></div>
+        <button id="enterButton">Enter Quietly</button>
+    </div>
+</div>
+
+<!-- NORMAL DAY OPENING -->
+
+<div id="dayOpening">
+    <div class="opening-number" id="openingNumber">01</div>
+    <div class="opening-line"></div>
+    <div class="opening-text" id="openingText">opening...</div>
+</div>
+
+<!-- =========================================================
+     10:52 PORTAL
+========================================================= -->
+
+<div id="finalPortal">
+
+    <div class="final-stars" id="finalStars"></div>
+
+    <div class="final-mist"></div>
+
+    <div class="final-ring r1"></div>
+    <div class="final-ring r2"></div>
+    <div class="final-ring r3"></div>
+
+    <div class="portal-content">
+        <div class="portal-stage">
+
+            <div class="portal-overline">
+                7 September · 10:52 AM
+            </div>
+
+            <div class="portal-time">
+                10:52
+            </div>
+
+            <div class="portal-line"></div>
+
+            <div class="portal-sub">
+                the moment everything began
+            </div>
+
+            <button class="portal-button" id="openLetter">
+                Open the letter
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- =========================================================
+     THANK YOU LETTER
+========================================================= -->
+
+<div id="letterLayer">
+
+    <div class="letter-wrap">
+
+        <div class="letter-card">
+
+            <div class="letter-top">
+
+                <div class="letter-small">
+                    written at 10:52 AM
+                </div>
+
+                <h2 class="letter-title">
+                    Thank you for <em>being here.</em>
+                </h2>
+
+                <div class="letter-date">
+                    7 SEPTEMBER · FOR MADAM
+                </div>
+
+                <div class="letter-divider"></div>
+
+            </div>
+
+            <div class="letter-body">
+
+                <p>Madam,</p>
+
+                <p>
+                    Aaj 10:52 AM par main bas aapko birthday wish nahi karna chahta.
+                    Aaj main bas ek cheez kehna chahta hoon —
+                    <br><br>
+                    <strong>thank you.</strong>
+                </p>
+
+                <p>
+                    Thank you for coming into this world.
+                    Thank you for existing exactly the way you do.
+                    Aur thank you ki somehow, out of all the people in this huge world,
+                    meri life mein aap bhi aayi.
+                </p>
+
+                <p>
+                    Shayad aapko ye ek simple sa sentence lage,
+                    lekin mere liye iska meaning bahut bada hai.
+                </p>
+
+                <p>
+                    Kyunki aapki existence ne meri life mein bahut saare
+                    chhote chhote moments add kiye hain —
+                    kuch funny,
+                    kuch random,
+                    kuch completely unexpected,
+                    aur kuch aise jo bas yaad reh jaate hain.
+                </p>
+
+                <p>
+                    Aur agar kabhi aapko lage ki aap ordinary hain,
+                    toh please ek baar meri nazar se khud ko dekhna.
+                </p>
+
+                <p>
+                    Kyunki mere liye aap ordinary kabhi thi hi nahi.
+                </p>
+
+                <p>
+                    Isliye aaj ke din,
+                    main kisi perfect birthday line ke peeche hide nahi hona chahta.
+                </p>
+
+                <p>
+                    Main bas honestly kehna chahta hoon —
+                    <br><br>
+                    <em>
+                    I'm really, really glad you exist.
+                    </em>
+                </p>
+
+                <p>
+                    Aur jo 17 din humne start kiye the,
+                    woh sirf aapke baare mein likhne ke liye nahi the.
+                </p>
+
+                <p>
+                    Woh mujhe bhi yaad dilane ke liye the
+                    ki kisi ek insaan ki presence
+                    kitne saare little moments ko special bana sakti hai.
+                </p>
+
+                <p>
+                    So today, before anything else —
+                </p>
+
+                <p>
+                    <strong>
+                    Thank you for being born.
+                    <br>
+                    Thank you for being you.
+                    <br>
+                    And thank you for being a part of my world.
+                    </strong>
+                </p>
+
+                <p>
+                    Happy Birthday, Madam.
+                </p>
+
+                <div class="letter-sign">
+                    — someone who is very glad you exist.
+                </div>
+
+            </div>
+
+            <button class="letter-close" id="enterHeart">
+                Enter Your Heart · Day 17
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<div id="main">
+
+<nav class="nav">
+
+    <div class="logo">
+        madam.
+    </div>
+
+    <div class="nav-buttons">
+
+        <button class="nav-button" id="homeButton">
+            ↑
+        </button>
+
+        <button class="nav-button" id="randomButton">
+            ✦
+        </button>
+
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-small">
+        a little universe
+    </div>
+
+    <h1 class="hero-title">
+        seventeen days
+        <span>of you.</span>
+    </h1>
+
+    <p class="hero-description">
+        Seventeen little days.
+        Seventeen little pieces.
+        Not to tell you who you are —
+        but to show you the things
+        that make you, you.
+    </p>
+
+    <div class="scroll-down">
+        SCROLL ↓
+    </div>
+
+</section>
+
+<section class="section reveal">
+
+    <div class="section-label">
+        the journey
+    </div>
+
+    <h2 class="section-title">
+        Seventeen little <em>stops.</em>
+    </h2>
+
+    <div class="timeline-wrapper">
+
+        <div class="timeline-line"></div>
+
+        <div class="timeline" id="timeline"></div>
+
+    </div>
+
+    <div class="day-display" id="dayDisplay">
+
+        <div class="day-display-number" id="displayNumber">
+            01
+        </div>
+
+        <div class="day-display-status" id="displayStatus">
+            waiting
+        </div>
+
+        <div class="day-display-title" id="displayTitle">
+            The beginning.
+        </div>
+
+        <div class="day-display-text" id="displayText">
+            The first little piece of Madam.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DAY 01 ================= -->
+
+<section class="day-section reveal" id="day1">
+
+    <div class="day-decoration"></div>
+
+    <div class="day-content">
+
+        <div class="day-side-number">01</div>
+
+        <div class="day-date">
+            DAY 01 · 22 AUGUST
+        </div>
+
+        <h2 class="day-heading">
+            The <span>beginning.</span>
+        </h2>
+
+        <div class="day-message-box">
+
+            <p class="day-message">
+
+FOR MADAM — BEFORE YOU BEGIN
+
+<br><br>
+
+Madam
+
+<br><br>
+
+Pata hai mujhe kaafi time se ek ajeeb si feeling aa rahi thi ki aapko aapke baare mein kuch batana chahiye
+
+<br><br>
+
+Aisa nahi ki aapko apne baare mein kuch pata nahi hai Obviously aap khud ko mujhse zyada jaanti hain Aapko pata hai aapko kya pasand hai kya nahi pasand kab aapka mood accha hota hai kab aap irritate hoti hain kab aapko kisi se baat karne ka mann karta hai aur kab bas chup rehna hota hai
+
+<br><br>
+
+Aap apni aadatein jaanti hain
+
+<br><br>
+
+Apni smile jaanti hain
+
+<br><br>
+
+Apni favourite cheezein jaanti hain
+
+<br><br>
+
+Apni memories jaanti hain
+
+<br><br>
+
+Lekin
+
+<br><br>
+
+Shayad aap khud ko us tarah nahi jaanti jis tarah koi aur aapko dekh sakta hai
+
+<br><br>
+
+Aur shayad isi liye ye chhoti si journey hai
+
+<br><br>
+
+17 din
+
+<br><br>
+
+17 chhote se moments
+
+<br><br>
+
+17 different pieces
+
+<br><br>
+
+Aur har din aapke baare mein kuch aisa jo shayad aapne kabhi us nazariye se dekha hi na ho
+
+<br><br>
+
+Main aapko koi definition dene nahi aaya
+
+<br><br>
+
+Main ye nahi keh raha ki Madam aisi hain
+
+<br><br>
+
+Kyuki honestly aapko ek sentence mein explain karna possible bhi nahi hai
+
+<br><br>
+
+Aap kabhi ekdum simple hain
+
+<br><br>
+
+Kabhi bilkul unpredictable
+
+<br><br>
+
+Kabhi itni funny ki pata nahi kis baat pe hansi aa rahi hoti hai
+
+<br><br>
+
+Kabhi itni serious ki lagta hai duniya ka saara kaam aapke upar hi hai
+
+<br><br>
+
+Kabhi aap bahut kuch keh deti hain bina kuch kahe
+
+<br><br>
+
+Aur kabhi ek simple sa hmm bhi itna kuch bol deta hai ki saamne wala sochta reh jaaye ki iska matlab exactly kya hai
+
+<br><br>
+
+Aapki personality ka bhi koi single version nahi hai
+
+<br><br>
+
+Aapke andar bahut saare little versions hain
+
+<br><br>
+
+Ek jo bahut caring hai
+
+<br><br>
+
+Ek jo unnecessarily overthink karta hai
+
+<br><br>
+
+Ek jo chhoti chhoti cheezon ko notice karta hai
+
+<br><br>
+
+Ek jo chehre ke emotion ko notice karta hai
+
+<br><br>
+
+Ek jo random cheezon pe khush ho jata hai
+
+<br><br>
+
+Ek jo kabhi kabhi bas apni duniya mein rehna chahta hai
+
+<br><br>
+
+Ek jo apne close logon ke saamne bilkul alag ho jata hai
+
+<br><br>
+
+Aur ek woh bhi
+
+<br><br>
+
+Jo shayad aap khud sabse kam dekhti hain
+
+<br><br>
+
+Woh Madam jo dusron ki nazar mein hain
+
+<br><br>
+
+Aur ye website actually usi ke baare mein hai
+
+<br><br>
+
+Maine socha agar main aapko ek saath sab kuch bata dunga toh shayad iska maza hi khatam ho jayega
+
+<br><br>
+
+Isliye ek saath nahi
+
+<br><br>
+
+Thoda thoda
+
+<br><br>
+
+Dheere dheere
+
+<br><br>
+
+Kyuki mereko apni Madam ka birthday diye ke saath celebrate karna hai aur ache se
+
+<br><br>
+
+Jaise kisi book ke pages turn hote hain
+
+<br><br>
+
+Har din ek naya page
+
+<br><br>
+
+Har page par aapka ek alag part
+
+<br><br>
+
+Kabhi aapki personality
+
+<br><br>
+
+Kabhi aapki little habits
+
+<br><br>
+
+Kabhi aapka way of thinking
+
+<br><br>
+
+Kabhi aapki smile
+
+<br><br>
+
+Kabhi aapki woh side jo sabko nahi dikhti
+
+<br><br>
+
+Kabhi woh cheezein jo aap khud notice nahi karti
+
+<br><br>
+
+Aur eventually
+
+<br><br>
+
+Shayad woh bhi jo mere liye sabse important hai
+
+<br><br>
+
+Lekin uske baare mein abhi nahi
+
+<br><br>
+
+Uske liye thoda wait karna padega
+
+<br><br>
+
+Because some things are better when they arrive at the right time
+
+<br><br>
+
+Aur haan ek cheez pehle hi clear kar deta hoon
+
+<br><br>
+
+Ye koi test nahi hai
+
+<br><br>
+
+Koi activity nahi hai
+
+<br><br>
+
+Aapko kuch prove nahi karna
+
+<br><br>
+
+Bas kholna hai
+
+<br><br>
+
+Padhna hai
+
+<br><br>
+
+Aur kabhi kabhi bas smile kar dena hai
+
+<br><br>
+
+Agar kisi din aapko lage ki ye toh mujhe bilkul nahi lagta mere jaisa hai thats okay too
+
+<br><br>
+
+Kyuki ye aapki autobiography nahi hai
+
+<br><br>
+
+Ye meri nazar se aapki ek little si story hai
+
+<br><br>
+
+Aur har insaan kisi na kisi ki nazar mein thoda different hota hai
+
+<br><br>
+
+Aap apne aap ko jis mirror mein dekhti hain usmein aapko ek version dikhta hai
+
+<br><br>
+
+Mujhe aap mein shayad kuch aur dikhta hai
+
+<br><br>
+
+Kuch expressions jo aapko normal lagte hain mujhe cute lagte hain
+
+<br><br>
+
+Kuch habits jo aapko ordinary lagti hain mujhe memorable lagti hain
+
+<br><br>
+
+Kuch moments jo aapke liye bas normal moments hain woh mere liye yaad reh jaate hain
+
+<br><br>
+
+Aur shayad isi difference ko aap agle kuch dinon mein feel karengi
+
+<br><br>
+
+Main chahta hoon ki jab aap ye sab padhein aap sirf ye na sochein
+
+<br><br>
+
+mere baare mein kya likha hai
+
+<br><br>
+
+Because maybe aapko apne andar kuch aisi beautiful cheezein milengi jinhe aapne kabhi importance hi nahi di
+
+<br><br>
+
+Maybe aapko kuch aisi qualities yaad aayengi jo aap bhool chuki hain
+
+<br><br>
+
+Maybe aap kisi purani memory pe smile karengi
+
+<br><br>
+
+Maybe kisi line pe thoda rukengi
+
+<br><br>
+
+Maybe kisi din bas chup chaap padh ke aage badh jaayengi
+
+<br><br>
+
+And it is completely fine
+
+<br><br>
+
+Mujhe bas itna chahiye ki ye 17 din aapke liye thode different ho
+
+<br><br>
+
+Thode softer
+
+<br><br>
+
+Thode warmer
+
+<br><br>
+
+Aur thode zyada aapke
+
+<br><br>
+
+Kyunki birthdays har saal aate hain
+
+<br><br>
+
+Cake aata hai
+
+<br><br>
+
+Messages aate hain
+
+<br><br>
+
+Happy Birthday hazaar baar sunne ko milta hai
+
+<br><br>
+
+Lekin is baar main aapko sirf birthday wish nahi karna chahta
+
+<br><br>
+
+Main chahta hoon ki birthday tak pahunchte pahunchte aap apne baare mein 17 baar kuch naya sune
+
+<br><br>
+
+17 baar ruk kar sochein
+
+<br><br>
+
+17 baar shayad smile karein
+
+<br><br>
+
+Aur maybe bas maybe
+
+<br><br>
+
+17 din ke end tak aap apne aap ko thoda sa meri nazar se bhi dekh paayengi
+
+<br><br>
+
+Toh
+
+<br><br>
+
+WELCOME MADAM
+
+<br><br>
+
+Aapki 17 day journey yahin se start hoti hai
+
+<br><br>
+
+Aaj koi big reveal nahi
+
+<br><br>
+
+Koi final message nahi
+
+<br><br>
+
+Koi spoiler nahi
+
+<br><br>
+
+Bas ek beginning
+
+<br><br>
+
+Baaki sab
+
+<br><br>
+
+Dheere dheere
+
+<br><br>
+
+Aur jab aap last tak pahunchengi
+
+<br><br>
+
+Shayad tab aap samjhenge ki ye sab shuru hi kyun kiya tha
+
+<br><br>
+
+Until then
+
+<br><br>
+
+Don't rush
+
+<br><br>
+
+Don't skip
+
+<br><br>
+
+Bas har din wapas aana
+
+<br><br>
+
+Aur apne baare mein kisi aur ki aankhon se thoda sa dekhna
+
+<br><br>
+
+Because this time the story isn't about someone else
+
+<br><br>
+
+It's about you
+
+<br><br>
+
+FOR MADAM
+
+<br><br>
+
+17 DAYS 17 PIECES ONE YOU
+
+            </p>
+
+        </div>
+
+        <div class="day-arrow">
+            FIRST STOP · 22 AUGUST
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= DAY 02 ================= -->
+
+<section class="day-section reveal" id="day2">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">02</div>
+        <div class="day-date">DAY 02 · 23 AUGUST</div>
+        <h2 class="day-heading">
+            The way <span>you are.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 02 KA ACTUAL MESSAGE YAHAN AAYEGA.
+                <br><br>
+                Personality aur uske baare mein jo tum use batana chahte ho.
+            </p>
+        </div>
+        <div class="day-arrow">SECOND STOP · 23 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 03 ================= -->
+
+<section class="day-section reveal" id="day3">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">03</div>
+        <div class="day-date">DAY 03 · 24 AUGUST</div>
+        <h2 class="day-heading">
+            The little <span>things.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 03 KA MESSAGE YAHAN.
+                <br><br>
+                Uski little habits, expressions aur tiny details.
+            </p>
+        </div>
+        <div class="day-arrow">THIRD STOP · 24 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 04 ================= -->
+
+<section class="day-section reveal" id="day4">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">04</div>
+        <div class="day-date">DAY 04 · 25 AUGUST</div>
+        <h2 class="day-heading">
+            Your <span>mind.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 04 KA MESSAGE YAHAN.
+                <br><br>
+                Uski thinking, perspective aur cheezon ko dekhne ka tareeka.
+            </p>
+        </div>
+        <div class="day-arrow">FOURTH STOP · 25 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 05 ================= -->
+
+<section class="day-section reveal" id="day5">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">05</div>
+        <div class="day-date">DAY 05 · 26 AUGUST</div>
+        <h2 class="day-heading">
+            The way <span>you speak.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 05 KA MESSAGE YAHAN.
+                <br><br>
+                Uski baatein, reactions aur conversations.
+            </p>
+        </div>
+        <div class="day-arrow">FIFTH STOP · 26 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 06 ================= -->
+
+<section class="day-section reveal" id="day6">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">06</div>
+        <div class="day-date">DAY 06 · 27 AUGUST</div>
+        <h2 class="day-heading">
+            Your <span>fun side.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 06 KA MESSAGE YAHAN.
+                <br><br>
+                Uska funny, random aur thoda chaotic side.
+            </p>
+        </div>
+        <div class="day-arrow">SIXTH STOP · 27 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 07 ================= -->
+
+<section class="day-section reveal" id="day7">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">07</div>
+        <div class="day-date">DAY 07 · 28 AUGUST</div>
+        <h2 class="day-heading">
+            Your <span>smile.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 07 KA MESSAGE YAHAN.
+                <br><br>
+                Uski smile ko tum kaise dekhte ho — woh pura part yahan hoga.
+            </p>
+        </div>
+        <div class="day-arrow">SEVENTH STOP · 28 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 08 ================= -->
+
+<section class="day-section reveal" id="day8">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">08</div>
+        <div class="day-date">DAY 08 · 29 AUGUST</div>
+        <h2 class="day-heading">
+            The way <span>you care.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 08 KA MESSAGE YAHAN.
+                <br><br>
+                Uski caring side aur woh chhoti chhoti cheezein jo woh karti hai.
+            </p>
+        </div>
+        <div class="day-arrow">EIGHTH STOP · 29 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 09 ================= -->
+
+<section class="day-section reveal" id="day9">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">09</div>
+        <div class="day-date">DAY 09 · 30 AUGUST</div>
+        <h2 class="day-heading">
+            Your <span>emotions.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 09 KA MESSAGE YAHAN.
+                <br><br>
+                Uske emotions, feelings aur inner side.
+            </p>
+        </div>
+        <div class="day-arrow">NINTH STOP · 30 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 10 ================= -->
+
+<section class="day-section reveal" id="day10">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">10</div>
+        <div class="day-date">DAY 10 · 31 AUGUST</div>
+        <h2 class="day-heading">
+            Your <span>strength.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 10 KA MESSAGE YAHAN.
+                <br><br>
+                Woh strengths jo shayad use khud bhi fully realise nahi hain.
+            </p>
+        </div>
+        <div class="day-arrow">TENTH STOP · 31 AUGUST</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 11 ================= -->
+
+<section class="day-section reveal" id="day11">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">11</div>
+        <div class="day-date">DAY 11 · 1 SEPTEMBER</div>
+        <h2 class="day-heading">
+            Your <span>soft side.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 11 KA MESSAGE YAHAN.
+                <br><br>
+                Uski quieter, softer aur more delicate side.
+            </p>
+        </div>
+        <div class="day-arrow">ELEVENTH STOP · 1 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 12 ================= -->
+
+<section class="day-section reveal" id="day12">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">12</div>
+        <div class="day-date">DAY 12 · 2 SEPTEMBER</div>
+        <h2 class="day-heading">
+            Through <span>my eyes.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 12 KA MESSAGE YAHAN.
+                <br><br>
+                Tum use apni aankhon se kaise dekhte ho.
+            </p>
+        </div>
+        <div class="day-arrow">TWELFTH STOP · 2 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 13 ================= -->
+
+<section class="day-section reveal" id="day13">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">13</div>
+        <div class="day-date">DAY 13 · 3 SEPTEMBER</div>
+        <h2 class="day-heading">
+            Your <span>different sides.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 13 KA MESSAGE YAHAN.
+                <br><br>
+                Kyunki Madam sirf ek version nahi hai.
+            </p>
+        </div>
+        <div class="day-arrow">THIRTEENTH STOP · 3 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 14 ================= -->
+
+<section class="day-section reveal" id="day14">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">14</div>
+        <div class="day-date">DAY 14 · 4 SEPTEMBER</div>
+        <h2 class="day-heading">
+            What makes <span>you different.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 14 KA MESSAGE YAHAN.
+                <br><br>
+                Woh qualities jo use uniquely "her" banati hain.
+            </p>
+        </div>
+        <div class="day-arrow">FOURTEENTH STOP · 4 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 15 ================= -->
+
+<section class="day-section reveal" id="day15">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">15</div>
+        <div class="day-date">DAY 15 · 5 SEPTEMBER</div>
+        <h2 class="day-heading">
+            What you <span>don't see.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 15 KA MESSAGE YAHAN.
+                <br><br>
+                Woh cheezein jo tum usmein dekhte ho lekin shayad woh khud nahi dekhti.
+            </p>
+        </div>
+        <div class="day-arrow">FIFTEENTH STOP · 5 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 16 ================= -->
+
+<section class="day-section reveal" id="day16">
+    <div class="day-decoration"></div>
+    <div class="day-content">
+        <div class="day-side-number">16</div>
+        <div class="day-date">DAY 16 · 6 SEPTEMBER</div>
+        <h2 class="day-heading">
+            The person <span>behind it all.</span>
+        </h2>
+        <div class="day-message-box">
+            <p class="day-message">
+                DAY 16 KA MESSAGE YAHAN.
+                <br><br>
+                Almost everything has been said.
+                Bas ek final piece abhi baaki hai.
+            </p>
+        </div>
+        <div class="day-arrow">SIXTEENTH STOP · 6 SEPTEMBER</div>
+    </div>
+</section>
+
+
+<!-- ================= DAY 17 ================= -->
+
+<section class="day-section reveal" id="day17">
+
+    <div class="day-decoration"></div>
+
+    <div class="day-content">
+
+        <div class="day-side-number">17</div>
+
+        <div class="day-date">
+            DAY 17 · 7 SEPTEMBER · 10:52 AM
+        </div>
+
+        <h2 class="day-heading">
+            Your <span>heart.</span>
+        </h2>
+
+        <div class="day-message-box">
+
+            <p class="day-message">
+
+                THE FINAL MESSAGE YAHAN AAYEGA.
+
+                <br><br>
+
+                Isse intentionally sabse last mein rakha gaya hai.
+
+                <br><br>
+
+                Because some things are better when they arrive at the right time.
+
+            </p>
+
+        </div>
+
+        <div class="day-arrow">
+            FINAL STOP · 10:52 AM
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section class="final-section reveal">
+
+    <div class="final-orbit"></div>
+    <div class="final-orbit"></div>
+    <div class="final-orbit"></div>
+
+    <div class="final-content">
+
+        <div class="final-label">
+            17 DAYS · 17 PIECES
+        </div>
+
+        <h2 class="final-title">
+            Until the last
+            <br>
+            <span>little piece.</span>
+        </h2>
+
+        <p class="final-text">
+            Seventeen days.
+            Seventeen little pieces.
+            And one final thing kept for the very end.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    MADE QUIETLY · FOR MADAM
+</footer>
+
+</div>
+
+<!-- PREVIEW ONLY -->
+
+<button id="previewFinal">
+    PREVIEW 10:52
+</button>
+
+
+<script>
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+const PREVIEW_MODE = true;
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+
+document.getElementById("enterButton").onclick = () => {
+
+    intro.classList.add("hide");
+
+    main.classList.add("show");
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+
+};
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<170;i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+
+    star.style.setProperty(
+        "--t",
+        3+Math.random()*7+"s"
+    );
+
+    star.style.animationDelay =
+        Math.random()*7+"s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+const particles =
+document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+
+    const particle =
+    document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random()*100+"%";
+
+    particle.style.setProperty(
+        "--move",
+        12+Math.random()*15+"s"
+    );
+
+    particle.style.setProperty(
+        "--x",
+        -100+Math.random()*200+"px"
+    );
+
+    particle.style.animationDelay =
+        -Math.random()*15+"s";
+
+    particles.appendChild(particle);
+}
+
+
+/* =========================================================
+   DAYS
+========================================================= */
+
+const days = [
+
+{
+number:"01",
+date:"22 AUG",
+title:"The beginning.",
+text:"The first little piece of Madam."
+},
+
+{
+number:"02",
+date:"23 AUG",
+title:"The way you are.",
+text:"A little closer to the person behind the name."
+},
+
+{
+number:"03",
+date:"24 AUG",
+title:"The little things.",
+text:"Details that usually go unnoticed."
+},
+
+{
+number:"04",
+date:"25 AUG",
+title:"Your mind.",
+text:"The way you think and see things."
+},
+
+{
+number:"05",
+date:"26 AUG",
+title:"The way you speak.",
+text:"Words, reactions and conversations."
+},
+
+{
+number:"06",
+date:"27 AUG",
+title:"Your fun side.",
+text:"The random, funny and chaotic side."
+},
+
+{
+number:"07",
+date:"28 AUG",
+title:"Your smile.",
+text:"A whole little world hidden inside a smile."
+},
+
+{
+number:"08",
+date:"29 AUG",
+title:"The way you care.",
+text:"The things you do without noticing."
+},
+
+{
+number:"09",
+date:"30 AUG",
+title:"Your emotions.",
+text:"The part of you that feels deeply."
+},
+
+{
+number:"10",
+date:"31 AUG",
+title:"Your strength.",
+text:"The things that make you stronger."
+},
+
+{
+number:"11",
+date:"01 SEP",
+title:"Your soft side.",
+text:"The quieter side of Madam."
+},
+
+{
+number:"12",
+date:"02 SEP",
+title:"Through my eyes.",
+text:"How you look from another perspective."
+},
+
+{
+number:"13",
+date:"03 SEP",
+title:"Your different sides.",
+text:"Because you are never just one version."
+},
+
+{
+number:"14",
+date:"04 SEP",
+title:"What makes you different.",
+text:"The qualities that make you unmistakably you."
+},
+
+{
+number:"15",
+date:"05 SEP",
+title:"What you don't see.",
+text:"Things you may not notice about yourself."
+},
+
+{
+number:"16",
+date:"06 SEP",
+title:"The person behind it all.",
+text:"Almost at the final piece."
+},
+
+{
+number:"17",
+date:"07 SEP · 10:52",
+title:"Your heart.",
+text:"The final stop."
+}
+
+];
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const timeline =
+document.getElementById("timeline");
+
+const displayNumber =
+document.getElementById("displayNumber");
+
+const displayTitle =
+document.getElementById("displayTitle");
+
+const displayText =
+document.getElementById("displayText");
+
+const displayStatus =
+document.getElementById("displayStatus");
+
+const dayDisplay =
+document.getElementById("dayDisplay");
+
+const opening =
+document.getElementById("dayOpening");
+
+const openingNumber =
+document.getElementById("openingNumber");
+
+const openingText =
+document.getElementById("openingText");
+
+
+/* =========================================================
+   CREATE TIMELINE
+========================================================= */
+
+days.forEach((day,index)=>{
+
+    const point =
+    document.createElement("div");
+
+    point.className =
+        "day-point locked";
+
+    point.dataset.day =
+        index+1;
+
+    point.innerHTML = `
+
+        <div class="day-dot"></div>
+
+        <div class="day-number">
+            ${day.number}
+        </div>
+
+        <div class="day-tooltip">
+            ${day.date}
+        </div>
+
+    `;
+
+    point.onclick = ()=>{
+
+        const unlocked =
+            getUnlockedDays();
+
+        if(index+1 > unlocked){
+
+            point.animate(
+                [
+                    {transform:"translateX(0)"},
+                    {transform:"translateX(-5px)"},
+                    {transform:"translateX(5px)"},
+                    {transform:"translateX(-4px)"},
+                    {transform:"translateX(0)"}
+                ],
+                {
+                    duration:400
+                }
+            );
+
+            return;
+        }
+
+        openDay(index+1);
+
+    };
+
+    timeline.appendChild(point);
+
+});
+
+
+/* =========================================================
+   DATE UNLOCK
+========================================================= */
+
+function getUnlockedDays(){
+
+    if(PREVIEW_MODE)
+        return 17;
+
+    const now =
+        new Date();
+
+    const year =
+        now.getFullYear();
+
+    const start =
+        new Date(
+            year,
+            7,
+            22,
+            0,
+            0,
+            0
+        );
+
+    const finalUnlock =
+        new Date(
+            year,
+            8,
+            7,
+            10,
+            52,
+            0
+        );
+
+    if(now < start)
+        return 0;
+
+    if(now >= finalUnlock)
+        return 17;
+
+    const difference =
+        Math.floor(
+            (now-start) /
+            (1000*60*60*24)
+        );
+
+    return Math.min(
+        difference+1,
+        16
+    );
+}
+
+
+/* =========================================================
+   LOCKS
+========================================================= */
+
+let previousUnlocked = -1;
+
+function updateLocks(){
+
+    const unlocked =
+        getUnlockedDays();
+
+    document
+    .querySelectorAll(".day-point")
+    .forEach((point,index)=>{
+
+        const number =
+            index+1;
+
+        if(number <= unlocked){
+
+            point.classList.remove(
+                "locked"
+            );
+
+        }else{
+
+            point.classList.add(
+                "locked"
+            );
+
+        }
+
+    });
+
+
+    document
+    .querySelectorAll(".day-section")
+    .forEach((section,index)=>{
+
+        const number =
+            index+1;
+
+        if(number > unlocked){
+
+            section.classList.add(
+                "future-day"
+            );
+
+        }else{
+
+            section.classList.remove(
+                "future-day"
+            );
+
+        }
+
+    });
+
+
+    if(unlocked===0){
+
+        displayStatus.textContent =
+            "waiting";
+
+    }else if(unlocked===17){
+
+        displayStatus.textContent =
+            "all unlocked";
+
+    }else{
+
+        displayStatus.textContent =
+            "unlocked";
+
+    }
+
+
+    if(
+        unlocked > 0 &&
+        unlocked > previousUnlocked
+    ){
+
+        const point =
+        document.querySelector(
+            `.day-point[data-day="${unlocked}"]`
+        );
+
+        if(point){
+
+            point.classList.add(
+                "just-unlocked"
+            );
+
+            setTimeout(()=>{
+                point.classList.remove(
+                    "just-unlocked"
+                );
+            },2000);
+
+        }
+
+    }
+
+    previousUnlocked =
+        unlocked;
+
+}
+
+updateLocks();
+
+setInterval(
+    updateLocks,
+    1000
+);
+
+
+/* =========================================================
+   OPEN DAY
+========================================================= */
+
+function openDay(number){
+
+    const unlocked =
+        getUnlockedDays();
+
+    if(number > unlocked)
+        return;
+
+    const day =
+        days[number-1];
+
+    displayNumber.textContent =
+        day.number;
+
+    displayTitle.textContent =
+        day.title;
+
+    displayText.textContent =
+        day.text;
+
+    displayStatus.textContent =
+        "unlocked";
+
+    dayDisplay.classList.remove(
+        "flash"
+    );
+
+    void dayDisplay.offsetWidth;
+
+    dayDisplay.classList.add(
+        "flash"
+    );
+
+
+    document
+    .querySelectorAll(".day-point")
+    .forEach((point,index)=>{
+
+        point.classList.toggle(
+            "active",
+            index === number-1
+        );
+
+    });
+
+
+    openingNumber.textContent =
+        day.number;
+
+    openingText.textContent =
+        day.title;
+
+    opening.classList.remove(
+        "active"
+    );
+
+    void opening.offsetWidth;
+
+    opening.classList.add(
+        "active"
+    );
+
+
+    setTimeout(()=>{
+
+        const target =
+            document.getElementById(
+                "day"+number
+            );
+
+        if(target){
+
+            target.scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
+
+        }
+
+    },850);
+
+
+    setTimeout(()=>{
+
+        opening.classList.remove(
+            "active"
+        );
+
+    },1750);
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+document
+.getElementById("homeButton")
+.onclick = ()=>{
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+};
+
+
+/* =========================================================
+   RANDOM
+========================================================= */
+
+document
+.getElementById("randomButton")
+.onclick = ()=>{
+
+    const unlocked =
+        getUnlockedDays();
+
+    if(unlocked < 1)
+        return;
+
+    const number =
+        Math.floor(
+            Math.random()*unlocked
+        )+1;
+
+    openDay(number);
+
+};
+
+
+/* =========================================================
+   CURSOR
+========================================================= */
+
+const cursorGlow =
+document.getElementById(
+    "cursorGlow"
+);
+
+document.addEventListener(
+    "mousemove",
+    e=>{
+
+        cursorGlow.style.left =
+            e.clientX+"px";
+
+        cursorGlow.style.top =
+            e.clientY+"px";
+
+    }
+);
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+const revealObserver =
+new IntersectionObserver(
+    entries=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target
+                .classList
+                .add("visible");
+
+                revealObserver.unobserve(
+                    entry.target
+                );
+
+            }
+
+        });
+
+    },
+    {
+        threshold:.08
+    }
+);
+
+document
+.querySelectorAll(".reveal")
+.forEach(element=>{
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =========================================================
+   ACTIVE DOT
+========================================================= */
+
+const scrollObserver =
+new IntersectionObserver(
+    entries=>{
+
+        entries.forEach(entry=>{
+
+            if(!entry.isIntersecting)
+                return;
+
+            const number =
+                parseInt(
+                    entry.target.id
+                    .replace("day","")
+                );
+
+            if(
+                isNaN(number) ||
+                number > getUnlockedDays()
+            )
+                return;
+
+            document
+            .querySelectorAll(".day-point")
+            .forEach((point,index)=>{
+
+                point.classList.toggle(
+                    "active",
+                    index === number-1
+                );
+
+            });
+
+        });
+
+    },
+    {
+        threshold:.35
+    }
+);
+
+document
+.querySelectorAll(".day-section")
+.forEach(section=>{
+
+    scrollObserver.observe(section);
+
+});
+
+
+/* =========================================================
+   FINAL 10:52 PORTAL
+========================================================= */
+
+const finalPortal =
+document.getElementById(
+    "finalPortal"
+);
+
+const finalStars =
+document.getElementById(
+    "finalStars"
+);
+
+for(let i=0;i<100;i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className =
+        "final-star";
+
+    star.style.left =
+        Math.random()*100+"%";
+
+    star.style.top =
+        Math.random()*100+"%";
+
+    star.style.setProperty(
+        "--speed",
+        2+Math.random()*6+"s"
+    );
+
+    star.style.animationDelay =
+        Math.random()*5+"s";
+
+    finalStars.appendChild(star);
+
+}
+
+
+/* =========================================================
+   OPEN FINAL PORTAL
+========================================================= */
+
+function openFinalPortal(){
+
+    finalPortal.classList.add(
+        "show"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* =========================================================
+   LETTER
+========================================================= */
+
+const letterLayer =
+document.getElementById(
+    "letterLayer"
+);
+
+document
+.getElementById("openLetter")
+.onclick = ()=>{
+
+    finalPortal.classList.remove(
+        "show"
+    );
+
+    setTimeout(()=>{
+
+        letterLayer.classList.add(
+            "show"
+        );
+
+    },500);
+
+};
+
+
+/* =========================================================
+   ENTER HEART
+========================================================= */
+
+document
+.getElementById("enterHeart")
+.onclick = ()=>{
+
+    letterLayer.classList.remove(
+        "show"
+    );
+
+    document.body.style.overflow =
+        "";
+
+    setTimeout(()=>{
+
+        const final =
+            document.getElementById(
+                "day17"
+            );
+
+        if(final){
+
+            final.scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
+
+        }
+
+    },800);
+
+};
+
+
+/* =========================================================
+   PREVIEW 10:52
+========================================================= */
+
+document
+.getElementById("previewFinal")
+.onclick = ()=>{
+
+    openFinalPortal();
+
+};
+
+
+/* =========================================================
+   REAL DATE 10:52
+========================================================= */
+
+let birthdayShown =
+false;
+
+function checkBirthday(){
+
+    if(PREVIEW_MODE)
+        return;
+
+    const now =
+        new Date();
+
+    const unlock =
+        new Date(
+            now.getFullYear(),
+            8,
+            7,
+            10,
+            52,
+            0
+        );
+
+    if(
+        now >= unlock &&
+        !birthdayShown
+    ){
+
+        birthdayShown =
+            true;
+
+        openFinalPortal();
+
+    }
+
+}
+
+checkBirthday();
+
+setInterval(
+    checkBirthday,
+    1000
+);
+
+</script>
+
+</body>
+</html>
