@@ -1056,29 +1056,6 @@ footer{
     color:#504953;
 }
 
-/* ================= PREVIEW BUTTON ================= */
-
-#previewFinal{
-    position:fixed;
-    right:25px;
-    bottom:25px;
-    z-index:300000;
-    padding:11px 16px;
-    border:1px solid rgba(170,139,181,.3);
-    border-radius:30px;
-    background:rgba(7,6,11,.75);
-    backdrop-filter:blur(10px);
-    color:#9e91a2;
-    font-family:Arial,sans-serif;
-    font-size:8px;
-    letter-spacing:2px;
-    cursor:pointer;
-}
-#previewFinal:hover{
-    color:#fff;
-    border-color:#aa8bb5;
-}
-
 /* ================= MOBILE ================= */
 
 @media(max-width:750px){
@@ -2313,21 +2290,14 @@ FOR MADAM
 </footer>
 
 </div>
-
-<!-- PREVIEW ONLY -->
-
-<button id="previewFinal">
-    PREVIEW 10:52
-</button>
-
-
+    
 <script>
 
 /* =========================================================
    SETTINGS
 ========================================================= */
 
-const PREVIEW_MODE = true;
+const PREVIEW_MODE = false;
 
 
 /* =========================================================
@@ -3174,20 +3144,6 @@ document
     },800);
 
 };
-
-
-/* =========================================================
-   PREVIEW 10:52
-========================================================= */
-
-document
-.getElementById("previewFinal")
-.onclick = ()=>{
-
-    openFinalPortal();
-
-};
-
 
 /* =========================================================
    REAL DATE 10:52
